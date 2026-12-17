@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Gerenciador privado de processos, prazos, audiências, publicações e honorários. Funciona offline com dados salvos no aparelho.">
+  <title>Gerenciador de Processos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="46" height="46">
+        <div><strong>Gerenciador</strong><span>de Processos</span></div>
+      </div>
+      <nav id="mainNav" class="main-nav"></nav>
+      <div class="sidebar-foot">
+        <span id="connectionBadge" class="badge">Verificando conexão…</span>
+        <small>Dados locais neste aparelho. Faça backup regularmente.</small>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button mobile-only" type="button" aria-label="Abrir menu">☰</button>
+        <div>
+          <p id="pageEyebrow" class="eyebrow">Miguel Lima Advocacia</p>
+          <h1 id="pageTitle">Hoje</h1>
+        </div>
+        <div class="top-actions">
+          <button id="installButton" class="button ghost hidden" type="button">Instalar app</button>
+          <button id="quickAddButton" class="button primary" type="button">+ Novo</button>
+        </div>
+      </header>
+      <section id="view" class="view" tabindex="-1" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="scrim" class="scrim hidden"></div>
+  <dialog id="modal" class="modal" aria-labelledby="modalTitle">
+    <form method="dialog" class="modal-card" id="modalForm">
+      <div class="modal-head">
+        <h2 id="modalTitle">Editar</h2>
+        <button class="icon-button" value="cancel" formnovalidate aria-label="Fechar">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button class="button ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button id="modalSave" class="button primary" value="default">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <input id="fileInput" type="file" class="hidden" aria-hidden="true" tabindex="-1">
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
